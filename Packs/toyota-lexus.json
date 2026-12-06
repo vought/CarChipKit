@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "toyota-lexus",
+  "name": "Toyota / Lexus",
+  "version": "0.1.0",
+  "vehicles": [
+    { "description": "2008–2015 Lexus LX570 / Toyota Land Cruiser 200 (URJ200)", "vinPrefixes": ["JTJHY00W"] }
+  ],
+  "ecus": [
+    { "id": "engine", "name": "Engine", "address": { "request": "7E0" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "transmission", "name": "Transmission", "address": { "request": "7E1" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "skid-control", "name": "Skid control (ABS/VSC)", "address": { "request": "7B0" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "brake-2", "name": "Second brake ECU", "address": { "request": "7B1" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "steering-angle", "name": "Steering angle sensor", "address": { "request": "7B3" }, "status": "verified",
+      "source": "OBDb community J200 definitions; openpilot fw-query addresses" },
+    { "id": "airbag", "name": "Airbag", "address": { "request": "780" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "meter", "name": "Combination meter", "address": { "request": "7C0" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "air-conditioning", "name": "Air conditioning", "address": { "request": "7C4" }, "status": "verified",
+      "source": "OBDb community J200 definitions" },
+    { "id": "tpms", "name": "Tire pressure monitor", "address": { "request": "750", "response": "758", "subAddress": "2A" },
+      "status": "verified", "source": "OBDb community J200 definitions (750 gateway, sub-address 2A)" }
+  ]
+}

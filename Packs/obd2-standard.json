@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "obd2-standard",
+  "name": "OBD-II (SAE J1979)",
+  "version": "0.1.0",
+  "vehicles": [{ "description": "Any OBD-II vehicle (US 1996+, EU petrol 2001+ / diesel 2004+)" }],
+  "ecus": [
+    {
+      "id": "engine",
+      "name": "Engine (OBD-II)",
+      "address": { "request": "7E0" },
+      "status": "verified",
+      "source": "ISO 15765-4 / SAE J1979 standard physical address of the primary emissions ECU",
+      "parameters": [
+        { "id": "load", "name": "Calculated engine load", "tier": "obd", "request": "01 04", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "scale": 0.392156863, "unit": "%" } },
+        { "id": "coolant", "name": "Coolant temperature", "tier": "obd", "request": "01 05", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "add": -40, "unit": "°C" } },
+        { "id": "map", "name": "Intake manifold pressure", "tier": "obd", "request": "01 0B", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "unit": "kPa" } },
+        { "id": "rpm", "name": "Engine RPM", "tier": "obd", "request": "01 0C", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 2, "endian": "big", "scale": 0.25, "unit": "rpm" } },
+        { "id": "speed", "name": "Vehicle speed", "tier": "obd", "request": "01 0D", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "unit": "km/h" } },
+        { "id": "timing", "name": "Timing advance", "tier": "obd", "request": "01 0E", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "scale": 0.5, "add": -64, "unit": "°" } },
+        { "id": "iat", "name": "Intake air temperature", "tier": "obd", "request": "01 0F", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "add": -40, "unit": "°C" } },
+        { "id": "maf", "name": "Mass air flow", "tier": "obd", "request": "01 10", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 2, "endian": "big", "scale": 0.01, "unit": "g/s" } },
+        { "id": "throttle", "name": "Throttle position", "tier": "obd", "request": "01 11", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "scale": 0.392156863, "unit": "%" } },
+        { "id": "fuel-level", "name": "Fuel level", "tier": "obd", "request": "01 2F", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "scale": 0.392156863, "unit": "%" } },
+        { "id": "module-voltage", "name": "Control module voltage", "tier": "obd", "request": "01 42", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 2, "endian": "big", "scale": 0.001, "unit": "V" } },
+        { "id": "ambient", "name": "Ambient air temperature", "tier": "obd", "request": "01 46", "status": "verified", "source": "SAE J1979",
+          "decode": { "offset": 0, "length": 1, "add": -40, "unit": "°C" } }
+      ]
+    }
+  ]
+}

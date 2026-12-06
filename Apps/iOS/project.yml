@@ -1,0 +1,32 @@
+# Generate the Xcode project with:  cd Apps/iOS && xcodegen generate
+name: CarChipiOS
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  CarChipKit:
+    path: ../..
+targets:
+  CarChip:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: CarChipKit
+        product: CarChipUI
+      - package: CarChipKit
+        product: CarChipKit
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: CarChip
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.carchip.CarChip   # set your own team and bundle ID to run on a device
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"

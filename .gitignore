@@ -1,0 +1,8 @@
+.build/
+
+# Davis SDK (licensed; never commit) and raw device captures (personal data)
+Reference/
+Captures/
+
+**/.DS_Store
+xcuserdata/
